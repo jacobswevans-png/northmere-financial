@@ -45,8 +45,8 @@ main{padding:34px clamp(20px,4vw,58px);max-width:1350px;width:100%;margin:auto}.
   .nm-app-nav a{font-size:9px}
 }
 </style>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -71,11 +71,11 @@ let saved=1250;const target=3000;const money=n=>"£"+n.toLocaleString("en-GB",{m
 function render(){const pct=Math.min(100,saved/target*100);document.getElementById("savedAmount").textContent=money(saved);document.getElementById("progressText").textContent=Math.round(pct)+"%";document.getElementById("progressBar").style.width=pct+"%";document.getElementById("remaining").textContent=money(Math.max(0,target-saved))+" to go"}
 document.getElementById("contributionForm").addEventListener("submit",event=>{event.preventDefault();const amount=Number(document.getElementById("contribution").value);const feedback=document.getElementById("feedback");if(!Number.isFinite(amount)||amount<=0||amount>3000){feedback.textContent="Enter a fictional amount between £0.01 and £3,000.";return}saved+=amount;render();feedback.textContent="Demo pot updated on screen only. No real money moved.";document.getElementById("contribution").value=""});render();
 </script><nav class="nm-app-nav" aria-label="App navigation">
-<a href="/index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
-<a href="/transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
-<a href="/savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
-<a href="/profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
-<a href="/install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
+<a href="index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a href="transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
+<a href="savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
+<a href="install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
 </nav>
 <script>
 (()=> {
@@ -84,7 +84,7 @@ document.getElementById("contributionForm").addEventListener("submit",event=>{ev
    if(link.getAttribute("href").endsWith(current))link.setAttribute("aria-current","page");
  });
  if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-   window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
  }
 })();
 </script>
