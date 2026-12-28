@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101B3A">
+<meta name="description" content="NORTHMERE fictional card design and controls preview.">
+<title>Cards — NORTHMERE</title>
+<style>
+:root{--navy:#101B3A;--navy2:#1B2B52;--magenta:#D41483;--ink:#172b3c;--muted:#6d7d8b;--line:#e5ebf0;--paper:#f4f7fa;--shadow:0 12px 34px rgba(16,27,58,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--navy);color:#fff;padding:30px 20px;display:flex;flex-direction:column}.brand{font:27px Georgia,serif;letter-spacing:3px}.tagline{color:#c5cde0;font-size:11px;letter-spacing:1.2px;margin-top:2px}.nav{display:grid;gap:7px;margin-top:52px}.nav a{color:#c5d3df;text-decoration:none;padding:12px 14px;border-radius:8px}.nav a.active,.nav a:hover{background:#D4148338;color:#fff}.sidebar-note{margin-top:auto;border-top:1px solid #ffffff26;padding-top:18px;color:#c5cde0;font-size:12px}
+main{padding:34px clamp(20px,4vw,58px);max-width:1300px;width:100%;margin:auto}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.topbar{margin-bottom:24px}h1{font:34px/1.15 Georgia,serif;margin:5px 0}.subtle{color:var(--muted);font-size:13px}
+.banner{display:flex;align-items:center;gap:10px;background:#fff8e9;border:1px solid #f1dfb8;color:#75551b;padding:12px 15px;border-radius:10px;margin-bottom:22px;font-size:13px}.dot{height:8px;width:8px;border-radius:50%;background:#c48b2b;flex:none}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:var(--shadow)}.panel h2{font:22px Georgia,serif;margin:0 0 8px}.card-art{position:relative;isolation:isolate;overflow:hidden;min-height:245px;padding:26px;border-radius:19px;color:#fff;background:linear-gradient(125deg,#101B3A 0%,#18264b 58%,#35123b 100%);box-shadow:0 20px 42px #101b3a30;border:1px solid #ffffff24;margin:20px 0}.card-art:before,.card-art:after{content:"";position:absolute;z-index:-1;border:1px solid #D414834d;border-radius:50%;width:260px;height:260px;right:-100px;top:-135px;box-shadow:0 0 0 28px #D4148310,0 0 0 58px #D4148309}.card-art:after{width:160px;height:160px;right:40px;top:125px;border-color:#ffffff18}.card-top,.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}.card-brand{font:22px Georgia,serif;letter-spacing:2.5px}.demo-label{font-size:10px;letter-spacing:1.7px;color:#f2a5d0;font-weight:700}.chip{width:43px;height:33px;border:1px solid #f0c5dc;border-radius:7px;margin-top:30px;background:linear-gradient(135deg,#f4dce9,#c9a7ba)}.chip:after{content:"";display:block;height:100%;width:1px;background:#a58b9b;margin:auto;box-shadow:-11px 0 #a58b9b,11px 0 #a58b9b}.number{font:18px ui-monospace,monospace;letter-spacing:3px;margin:22px 0;color:#fff}.holder{font-size:11px;letter-spacing:1.3px}.expiry{font-size:9px;color:#d5d9e5;letter-spacing:1px}.expiry strong{display:block;color:#fff;font-size:11px;font-weight:500;margin-top:3px}
+.status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.status-pill{font-size:11px;font-weight:700;border-radius:99px;padding:5px 10px;background:#eaf6ef;color:#267653}.status-pill.frozen{background:#fff0f2;color:#9a3452}.control{display:flex;align-items:center;gap:12px}.switch{width:48px;height:28px;border:0;border-radius:99px;background:#c9d1db;padding:3px;cursor:pointer}.switch span{display:block;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}.switch[aria-checked=true]{background:var(--magenta)}.switch[aria-checked=true] span{transform:translateX(20px)}.btn{border:0;border-radius:9px;padding:12px 16px;background:var(--navy);color:#fff;font-weight:650;cursor:pointer}.btn:hover{background:var(--magenta)}.muted{font-size:13px;color:var(--muted);line-height:1.6}.notice{margin-top:16px;padding:12px;border-radius:9px;background:#f7f8fa;color:#657386;font-size:12px;line-height:1.6}.feature{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.feature-icon{width:35px;height:35px;flex:none;border-radius:10px;background:#f9e8f2;color:var(--magenta);display:grid;place-items:center;font-size:18px}.feature strong{display:block;font-size:13px}.feature span{font-size:12px;color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:26px 0}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:17px 20px;flex-direction:row;align-items:center;justify-content:space-between}.nav{display:flex;margin:0;gap:2px}.nav a{padding:9px;font-size:12px}.sidebar-note{display:none}.layout{grid-template-columns:1fr}main{padding-top:25px}}
+@media(max-width:760px){body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}.shell{display:block}.sidebar{display:flex!important;padding:13px 18px}.sidebar .nav{display:none}.sidebar .brand{font-size:22px}.sidebar .tagline{font-size:9px}main{padding:22px 16px 30px}.nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#fffffffa;border-top:1px solid #dce4ec;box-shadow:0 -8px 24px #101b3a14}.nm-app-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px;color:#647386;text-decoration:none;font:600 9px/1.2 system-ui;border-radius:9px}.nm-app-nav .nm-icon{font-size:18px}.nm-app-nav a[aria-current=page]{color:var(--magenta);background:#f9e8f2}}
+@media(min-width:761px){.nm-app-nav{display:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body><div class="shell">
+<aside class="sidebar"><div><div class="brand">NORTHMERE</div><div class="tagline">BANKING, MADE DEPENDABLE.</div></div>
+<nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a class="active" href="cards.html" aria-current="page">Cards</a><a href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a><a href="install.html">Install app</a></nav>
+<div class="sidebar-note">A fictional banking experience.<br>For demonstration only.</div></aside>
+<main>
+<header class="topbar"><div class="eyebrow">Personal banking · Demo account</div><h1>Your cards</h1><div class="subtle">A dedicated space for the NORTHMERE card concept.</div></header>
+<div class="banner"><span class="dot"></span><strong>DEMO MODE</strong> — This is sample artwork only. No real card or payment service exists.</div>
+<div class="layout">
+<section class="panel"><h2>Everyday debit card</h2><p class="muted">The signature NORTHMERE look: deep navy, restrained magenta detailing and a clean layout.</p>
+<div class="card-art" role="img" aria-label="Fictional NORTHMERE card artwork marked sample and demo only"><div class="card-top"><span class="card-brand">NORTHMERE</span><span class="demo-label">DEMO ONLY</span></div><div class="chip" aria-hidden="true"></div><div class="number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 0000</div><div class="card-bottom"><div><div class="holder">DEMO CUSTOMER</div><div class="expiry">VALID THRU<strong>-- / --</strong></div></div><span class="demo-label">SAMPLE</span></div></div>
+<div class="status-row"><div><strong>Card status</strong><div class="muted" id="statusText">Ready · visual demo state</div></div><span class="status-pill" id="statusPill">ACTIVE DEMO</span></div>
+<div class="control"><button class="switch" id="freezeToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle fictional card freeze state"><span></span></button><div><strong>Freeze card preview</strong><div class="muted">Changes the sample status shown on this page only.</div></div></div>
+<div class="notice" id="feedback" role="status">This control does not block or enable payments. It only changes the demo display until you leave or refresh this page.</div>
+</section>
+<aside class="panel"><h2>Card details</h2><p class="muted">A sample layout showing the kind of information a card screen might contain.</p>
+<div class="feature"><div class="feature-icon">▤</div><div><strong>Card number</strong><span>•••• •••• •••• 0000 · masked sample</span></div></div>
+<div class="feature"><div class="feature-icon">◷</div><div><strong>Expiry date</strong><span>Not assigned · sample only</span></div></div>
+<div class="feature"><div class="feature-icon">◎</div><div><strong>Cardholder</strong><span>Demo Customer · fictional</span></div></div>
+<div class="feature"><div class="feature-icon">✦</div><div><strong>Card design</strong><span>Navy and NORTHMERE magenta</span></div></div>
+<div class="notice">No full card number, security code, PIN or real personal details are stored or displayed.</div>
+</aside>
+</div>
+<footer class="foot">NORTHMERE is a fictional simulator, not a bank or financial services provider. This card concept cannot be used to make payments or withdraw cash.</footer>
+</main></div>
+<nav class="nm-app-nav" aria-label="App navigation">
+<a href="index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a href="transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
+<a href="savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="cards.html" aria-current="page"><span class="nm-icon" aria-hidden="true">▤</span><span>Cards</span></a>
+<a href="profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
+<a href="install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
+</nav>
+<script>
+const toggle=document.getElementById("freezeToggle"),pill=document.getElementById("statusPill"),status=document.getElementById("statusText"),feedback=document.getElementById("feedback");
+toggle.addEventListener("click",()=>{const frozen=toggle.getAttribute("aria-checked")!=="true";toggle.setAttribute("aria-checked",String(frozen));pill.textContent=frozen?"FROZEN DEMO":"ACTIVE DEMO";pill.classList.toggle("frozen",frozen);status.textContent=frozen?"Frozen · visual demo state":"Ready · visual demo state";feedback.textContent=frozen?"Demo preview marked as frozen. No payment capability is affected.":"Demo preview marked as active. No payment capability is enabled."});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
