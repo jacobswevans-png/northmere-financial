@@ -20,7 +20,7 @@
 <style id="northmere-mobile-app">
 @media(max-width:760px){
   body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
-  .nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #dce4ec;box-shadow:0 -8px 24px rgba(16,43,70,.08);backdrop-filter:blur(14px)}
+  .nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #dce4ec;box-shadow:0 -8px 24px rgba(16,43,70,.08);backdrop-filter:blur(14px)}
   .nm-app-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;color:#647386;text-decoration:none;font:600 10px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:9px}
   .nm-app-nav a .nm-icon{font-size:19px;line-height:1.2}
   .nm-app-nav a[aria-current="page"]{color:#102b46;background:#eaf0f6}
@@ -60,7 +60,7 @@
 <div class="shell">
   <aside class="sidebar">
     <div><div class="brand">NORTHMERE</div><div class="tagline">BANKING, MADE DEPENDABLE.</div></div>
-    <nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a class="active" href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a><a href="install.html">Install app</a></nav>
+    <nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="cards.html">Cards</a><a class="active" href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a><a href="install.html">Install app</a></nav>
     <div class="sidebar-note">A fictional banking experience.<br>For demonstration only.</div>
   </aside>
   <main>
@@ -120,6 +120,7 @@
 <a href="index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
 <a href="transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
 <a href="savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="cards.html"><span class="nm-icon" aria-hidden="true">▤</span><span>Cards</span></a>
 <a href="profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
 <a href="install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
 </nav>
