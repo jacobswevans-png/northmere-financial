@@ -17,6 +17,21 @@
     @media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:17px 20px;flex-direction:row;align-items:center;justify-content:space-between}.nav{display:flex;margin:0;gap:2px}.nav a{padding:9px;font-size:12px}.sidebar-note{display:none}main{padding-top:25px}.layout{grid-template-columns:1fr}}
     @media(max-width:540px){.sidebar{display:block}.nav{margin-top:14px;overflow:auto}.nav a{white-space:nowrap}.topbar{align-items:flex-start}h1{font-size:29px}.profile-hero{padding:20px;flex-wrap:wrap}.tag{margin-left:86px;margin-top:-12px}.details{grid-template-columns:1fr}.card{padding:18px}}
   </style>
+<style id="northmere-mobile-app">
+@media(max-width:760px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  .nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #dce4ec;box-shadow:0 -8px 24px rgba(16,43,70,.08);backdrop-filter:blur(14px)}
+  .nm-app-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;color:#647386;text-decoration:none;font:600 10px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:9px}
+  .nm-app-nav a .nm-icon{font-size:19px;line-height:1.2}
+  .nm-app-nav a[aria-current="page"]{color:#102b46;background:#eaf0f6}
+}
+@media(min-width:761px){.nm-app-nav{display:none}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <div class="shell">
@@ -77,6 +92,24 @@
   $("profileForm").addEventListener("submit",event=>{event.preventDefault();const name=$("fullName").value.trim(),email=$("email").value.trim();if(!name||!email.toLowerCase().endsWith(".test")){toast("Use a demo name and a fictional email ending in .test.");return}profile={name,email,updates:$("updates").checked};try{localStorage.setItem(storageKey,JSON.stringify(profile))}catch{toast("Browser storage is unavailable; changes may not persist.")}render();closeEditor();toast("Demo profile updated on this device.")});
   $("resetBtn").addEventListener("click",()=>{profile={...defaults};try{localStorage.removeItem(storageKey)}catch{}render();toast("Demo profile reset.")});
   render();
+</script>
+<nav class="nm-app-nav" aria-label="App navigation">
+<a href="/index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a href="/transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
+<a href="/savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="/profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
+<a href="/install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
+</nav>
+<script>
+(()=> {
+ const current=location.pathname.split("/").pop()||"index.html";
+ document.querySelectorAll(".nm-app-nav a").forEach(link=>{
+   if(link.getAttribute("href").endsWith(current))link.setAttribute("aria-current","page");
+ });
+ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+   window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+ }
+})();
 </script>
 </body>
 </html>

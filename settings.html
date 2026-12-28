@@ -10,6 +10,21 @@ body.dark{--paper:#111c2a;--white:#19283a;--ink:#edf3f8;--muted:#b1bfce;--line:#
 body.compact .panel{padding:15px}body.compact .setting{padding:10px 0}
 @media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:4px}.side a{white-space:nowrap}.shell{width:min(100% - 28px,1120px)}}@media(max-width:480px){.setting{align-items:flex-start}.select{max-width:140px}}
 </style>
+<style id="northmere-mobile-app">
+@media(max-width:760px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  .nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #dce4ec;box-shadow:0 -8px 24px rgba(16,43,70,.08);backdrop-filter:blur(14px)}
+  .nm-app-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;color:#647386;text-decoration:none;font:600 10px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:9px}
+  .nm-app-nav a .nm-icon{font-size:19px;line-height:1.2}
+  .nm-app-nav a[aria-current="page"]{color:#102b46;background:#eaf0f6}
+}
+@media(min-width:761px){.nm-app-nav{display:none}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <header class="top"><div class="shell"><div class="topbar"><div><div class="brand">NORTHMERE</div><div class="tag">Banking, made dependable.</div></div><nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a class="active" href="settings.html" aria-current="page">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a></nav></div><div class="hero"><div class="eyebrow">Your preferences</div><h1>Settings</h1><p>Adjust the appearance and example preferences for this NORTHMERE demonstration.</p></div></div></header>
@@ -46,5 +61,23 @@ function save(){const values={};ids.forEach(id=>{const el=document.getElementByI
 ids.forEach(id=>document.getElementById(id).addEventListener("change",save));
 document.getElementById("reset").addEventListener("click",()=>{try{localStorage.removeItem("northmere-demo-settings")}catch{}load();status.textContent="Settings have been restored to their defaults."});
 load();
+</script>
+<nav class="nm-app-nav" aria-label="App navigation">
+<a href="/index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a href="/transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
+<a href="/savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="/profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
+<a href="/install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
+</nav>
+<script>
+(()=> {
+ const current=location.pathname.split("/").pop()||"index.html";
+ document.querySelectorAll(".nm-app-nav a").forEach(link=>{
+   if(link.getAttribute("href").endsWith(current))link.setAttribute("aria-current","page");
+ });
+ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+   window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+ }
+})();
 </script>
 </body></html>

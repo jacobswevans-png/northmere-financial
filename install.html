@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b46">
+<meta name="description" content="How to install the NORTHMERE demonstration app on a phone or tablet.">
+<link rel="manifest" href="/manifest.webmanifest"><title>Install NORTHMERE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#172b3c;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:#102b46;color:white;padding:26px 20px}.wrap{width:min(760px,calc(100% - 36px));margin:auto}.brand{font-weight:800;letter-spacing:3px}.top p{color:#d3dfeb}.card{background:white;border:1px solid #e1e8ef;border-radius:14px;padding:22px;margin:18px 0}h1{font-size:34px;margin:18px 0 6px}h2{font-size:20px;color:#102b46;margin:0 0 8px}a{color:#174e79}li{margin:8px 0}.btn{border:0;border-radius:9px;background:#102b46;color:white;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer}#installButton[hidden]{display:none}.note{font-size:13px;color:#647386}
+</style><style id="northmere-mobile-app">
+@media(max-width:760px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  .nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #dce4ec;box-shadow:0 -8px 24px rgba(16,43,70,.08);backdrop-filter:blur(14px)}
+  .nm-app-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;color:#647386;text-decoration:none;font:600 10px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:9px}
+  .nm-app-nav a .nm-icon{font-size:19px;line-height:1.2}
+  .nm-app-nav a[aria-current="page"]{color:#102b46;background:#eaf0f6}
+}
+@media(min-width:761px){.nm-app-nav{display:none}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">NORTHMERE</div><h1>Take NORTHMERE with you.</h1><p>Install this demonstration experience on your phone or tablet for quick access.</p></div></header>
+<main class="wrap">
+<section class="card"><h2>Install on Android</h2><ol><li>Open the NORTHMERE website in Chrome.</li><li>Tap the browser menu (three dots).</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>, if shown.</li><li>Follow the on-screen instructions.</li></ol></section>
+<section class="card"><h2>Install on iPhone or iPad</h2><ol><li>Open the NORTHMERE website in Safari.</li><li>Tap the Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol></section>
+<section class="card"><h2>Install from this browser</h2><p>Your browser may offer a direct install option.</p><button class="btn" id="installButton" hidden>Install NORTHMERE</button><p class="note" id="installStatus" aria-live="polite">If no install button appears, use the browser steps above.</p></section>
+<section class="card"><h2>Important demo notice</h2><p>NORTHMERE is a prototype, not a bank or financial service. Balances and transactions are fictional. Do not enter real personal, card, bank or login information.</p><p><a href="/">Return to NORTHMERE</a></p></section>
+</main>
+<script>
+let installPrompt;
+const installButton=document.getElementById("installButton");
+const installStatus=document.getElementById("installStatus");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;installStatus.textContent="Your browser supports direct installation."});
+installButton.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;installStatus.textContent="Check your browser for the installation result."});
+window.addEventListener("appinstalled",()=>{installButton.hidden=true;installStatus.textContent="NORTHMERE was added to your device."});
+</script><nav class="nm-app-nav" aria-label="App navigation">
+<a href="/index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a href="/transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
+<a href="/savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="/profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
+<a href="/install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
+</nav>
+<script>
+(()=> {
+ const current=location.pathname.split("/").pop()||"index.html";
+ document.querySelectorAll(".nm-app-nav a").forEach(link=>{
+   if(link.getAttribute("href").endsWith(current))link.setAttribute("aria-current","page");
+ });
+ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+   window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+ }
+})();
+</script>
+</body></html>
