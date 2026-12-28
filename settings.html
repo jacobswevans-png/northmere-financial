@@ -42,8 +42,8 @@ body.compact .panel{padding:15px}body.compact .setting{padding:10px 0}
   .nm-app-nav a{font-size:9px}
 }
 </style>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -85,11 +85,11 @@ document.getElementById("reset").addEventListener("click",()=>{try{localStorage.
 load();
 </script>
 <nav class="nm-app-nav" aria-label="App navigation">
-<a href="/index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
-<a href="/transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
-<a href="/savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
-<a href="/profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
-<a href="/install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
+<a href="index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a href="transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
+<a href="savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
+<a href="install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
 </nav>
 <script>
 (()=> {
@@ -98,7 +98,7 @@ load();
    if(link.getAttribute("href").endsWith(current))link.setAttribute("aria-current","page");
  });
  if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-   window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
  }
 })();
 </script>
