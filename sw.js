@@ -1,4 +1,4 @@
-const CACHE_NAME = "northmere-demo-v1";
+const CACHE_NAME = "northmere-demo-v2";
 const APP_FILES = [
   "/",
   "/index.html",

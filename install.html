@@ -15,6 +15,28 @@
   .nm-app-nav a[aria-current="page"]{color:#102b46;background:#eaf0f6}
 }
 @media(min-width:761px){.nm-app-nav{display:none}}
+
+
+/* Native-feeling phone layout: compact brand header, app navigation at the bottom. */
+@media(max-width:760px){
+  .shell{display:block!important;min-height:100vh}
+  .sidebar{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:space-between!important;gap:12px;padding:13px 18px!important;
+  }
+  .sidebar .brand{font-size:22px;letter-spacing:2.4px}
+  .sidebar .tagline{font-size:9px;letter-spacing:1px}
+  .sidebar .nav{display:none!important}
+  .sidebar .sidebar-note{display:none!important}
+  main{width:100%!important;max-width:none!important;padding:22px 16px 30px!important}
+  .topbar{flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px}
+}
+@media(max-width:390px){
+  .sidebar{padding:12px 15px!important}
+  .sidebar .brand{font-size:20px}
+  main{padding-left:13px!important;padding-right:13px!important}
+  .nm-app-nav a{font-size:9px}
+}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
