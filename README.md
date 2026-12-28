@@ -19,6 +19,9 @@ Project site: https://jacobswevans-png.github.io/northmere-financial/
 - Simulated balance additions and deductions
 - Clear demo-mode and no-real-money notices
 
+## Future banking-partner planning
+A provider-neutral architecture plan is available in [docs/banking-partner-architecture.md](docs/banking-partner-architecture.md). It covers a future secured backend, partner adapter, ledger, webhooks, security controls and UK readiness gates. This is planning documentation only; no banking partner is connected and no live financial features are implemented.
+
 ## Run locally
 Open `index.html` in a modern browser. GitHub Pages is static hosting and does not provide server-side API routes.
 
