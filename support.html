@@ -13,7 +13,7 @@
 <style id="northmere-mobile-app">
 @media(max-width:760px){
   body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
-  .nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #dce4ec;box-shadow:0 -8px 24px rgba(16,43,70,.08);backdrop-filter:blur(14px)}
+  .nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #dce4ec;box-shadow:0 -8px 24px rgba(16,43,70,.08);backdrop-filter:blur(14px)}
   .nm-app-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;color:#647386;text-decoration:none;font:600 10px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:9px}
   .nm-app-nav a .nm-icon{font-size:19px;line-height:1.2}
   .nm-app-nav a[aria-current="page"]{color:#102b46;background:#eaf0f6}
@@ -50,7 +50,7 @@
 <style id="northmere-magenta-navy-brand">:root{--navy:#101B3A;--navy2:#1B2B52;--blue:#D41483;--soft:#f9e8f2;--pale:#f9e8f2}.sidebar,.top{background:#101B3A!important}.nav a.active,.nav a:hover,.nav a[aria-current=page]{background:rgba(212,20,131,.22)!important;color:#fff!important}.btn,button,.button,.primary{background:#101B3A!important;border-color:#101B3A!important}.btn:hover,button:hover,.button:hover,.primary:hover{background:#D41483!important;border-color:#D41483!important}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #D41483!important;outline-offset:3px}.avatar,.icon,.symbol{background:#f9e8f2!important;color:#D41483!important}.hero,.balance-card,.profile-hero,.statement{background:linear-gradient(130deg,#101B3A,#1B2B52)!important}.nm-app-nav a[aria-current=page]{color:#D41483!important;background:#f9e8f2!important}.progress,.progress-bar,.track-fill{background:#D41483!important}</style>
 </head>
 <body>
-<header class="top"><div class="shell"><div class="topbar"><div><div class="brand">NORTHMERE</div><div class="tag">Banking, made dependable.</div></div><nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="profile.html">Profile</a><a class="active" href="support.html" aria-current="page">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a><a href="install.html">Install app</a></nav></div><div class="hero"><div class="eyebrow">Customer information centre</div><h1>How can we help?</h1><p>Find guidance about the NORTHMERE demonstration, understand the sample features, and learn what this prototype does and does not do.</p></div></div></header>
+<header class="top"><div class="shell"><div class="topbar"><div><div class="brand">NORTHMERE</div><div class="tag">Banking, made dependable.</div></div><nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="cards.html">Cards</a><a href="profile.html">Profile</a><a class="active" href="support.html" aria-current="page">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a><a href="install.html">Install app</a></nav></div><div class="hero"><div class="eyebrow">Customer information centre</div><h1>How can we help?</h1><p>Find guidance about the NORTHMERE demonstration, understand the sample features, and learn what this prototype does and does not do.</p></div></div></header>
 <main class="shell main">
 <div class="notice"><strong>Demonstration only.</strong> NORTHMERE is a fictional prototype. It is not a bank and does not provide accounts, payments, savings products, or live customer support. Never enter real financial or personal information.</div>
 <label for="helpSearch" class="section-title" style="display:block;margin-top:0">Search help topics</label><input id="helpSearch" class="search" type="search" placeholder="Try “transactions”, “profile” or “savings”" autocomplete="off">
@@ -81,6 +81,7 @@ search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();l
 <a href="index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
 <a href="transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
 <a href="savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="cards.html"><span class="nm-icon" aria-hidden="true">▤</span><span>Cards</span></a>
 <a href="profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
 <a href="install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
 </nav>
