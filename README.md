@@ -6,12 +6,20 @@ NORTHMERE is a fictional banking simulator built for demonstration and learning.
 
 ## Current features
 - Responsive desktop and mobile dashboard
+- Mobile bottom navigation for Home, Activity, Savings, Profile and Install
+- Installable Progressive Web App (PWA) with app manifest and NORTHMERE icon
+- Lightweight service worker for caching demo pages for repeat/offline viewing
+- Mobile installation guide for Android and iPhone/iPad
 - Fictional starting balance of £5,000
 - Sample transaction history
 - Simulated balance additions and deductions
 - Fictional savings goal
 - Clear demo-mode and no-real-money notices
 - Demo-only service status API at `/api/status`
+
+## Installing the demo app
+
+Open the deployed website and use the browser's install option, or visit `/install.html` for Android and iPhone/iPad steps. PWA installation support varies by browser and device. The service worker caches static demo pages; it does not provide secure storage or financial functionality.
 
 ## Service status API
 A `GET /api/status` request returns basic deployment information:
