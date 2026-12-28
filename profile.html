@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="NORTHMERE fictional customer profile demo.">
+  <title>Customer profile — NORTHMERE</title>
+  <style>
+    :root{--navy:#102b46;--navy2:#173b5d;--ink:#172b3c;--muted:#6d7d8b;--line:#e5ebf0;--paper:#f4f7fa;--white:#fff;--green:#267653;--shadow:0 12px 34px rgba(16,43,70,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--navy);color:#fff;padding:30px 20px;display:flex;flex-direction:column}.brand{font:27px Georgia,serif;letter-spacing:3px}.tagline{color:#b8c9d8;font-size:11px;letter-spacing:1.2px;margin-top:2px}.nav{display:grid;gap:7px;margin-top:52px}.nav a{color:#c5d3df;text-decoration:none;padding:12px 14px;border-radius:8px}.nav a.active,.nav a:hover{background:#ffffff18;color:#fff}.sidebar-note{margin-top:auto;border-top:1px solid #ffffff26;padding-top:18px;color:#b8c9d8;font-size:12px}
+    main{padding:34px clamp(20px,4vw,58px);max-width:1200px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}h1{font:34px/1.15 Georgia,serif;margin:5px 0}.subtle{color:var(--muted);font-size:13px}
+    .banner{display:flex;gap:10px;align-items:flex-start;background:#fff8e9;border:1px solid #f1dfb8;color:#75551b;padding:13px 15px;border-radius:10px;margin-bottom:22px;font-size:13px}.dot{height:8px;width:8px;border-radius:50%;background:#c48b2b;flex:none;margin-top:5px}
+    .profile-hero{background:linear-gradient(130deg,var(--navy),var(--navy2));color:#fff;border-radius:15px;padding:26px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow);margin-bottom:20px}.avatar{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#e5edf4;color:var(--navy);font:25px Georgia,serif;flex:none}.profile-hero h2{font:25px Georgia,serif;margin:0 0 4px}.profile-hero p{margin:0;color:#c4d3df;font-size:13px}.tag{margin-left:auto;border:1px solid #ffffff45;border-radius:99px;padding:6px 10px;font-size:11px;color:#e0e9f0}
+    .layout{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px;box-shadow:var(--shadow);margin-bottom:20px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.card h3{font:21px Georgia,serif;margin:0}.btn{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:650}.primary{background:var(--navy);color:#fff}.secondary{background:#edf1f5;color:var(--ink)}.details{display:grid;grid-template-columns:1fr 1fr;gap:18px}.detail{padding:13px 0;border-bottom:1px solid var(--line)}.detail label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}.detail strong{font-size:14px;font-weight:650;overflow-wrap:anywhere}.setting{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}.setting:last-child{border:0}.setting p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{font-size:11px;background:#edf6f1;color:var(--green);padding:5px 9px;border-radius:99px;white-space:nowrap}.info{font-size:12px;color:var(--muted);line-height:1.6}.danger{color:#8c3b35}.modal-backdrop{display:none;position:fixed;inset:0;background:#07182799;z-index:5;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(460px,100%);background:#fff;border-radius:16px;padding:25px;box-shadow:0 25px 80px #0003}.modal h2{font:25px Georgia,serif;margin:0 0 6px}.modal>p{color:var(--muted);font-size:13px;margin:0 0 18px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:650}.field input{padding:12px;border:1px solid var(--line);border-radius:8px;width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:9px;display:none;z-index:8}
+    @media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:17px 20px;flex-direction:row;align-items:center;justify-content:space-between}.nav{display:flex;margin:0;gap:2px}.nav a{padding:9px;font-size:12px}.sidebar-note{display:none}main{padding-top:25px}.layout{grid-template-columns:1fr}}
+    @media(max-width:540px){.sidebar{display:block}.nav{margin-top:14px;overflow:auto}.nav a{white-space:nowrap}.topbar{align-items:flex-start}h1{font-size:29px}.profile-hero{padding:20px;flex-wrap:wrap}.tag{margin-left:86px;margin-top:-12px}.details{grid-template-columns:1fr}.card{padding:18px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div><div class="brand">NORTHMERE</div><div class="tagline">BANKING, MADE DEPENDABLE.</div></div>
+    <nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="index.html#transactions">Transactions</a><a href="index.html#savings">Savings</a><a class="active" href="profile.html">Profile</a></nav>
+    <div class="sidebar-note">A fictional banking experience.<br>For demonstration only.</div>
+  </aside>
+  <main>
+    <header class="topbar"><div><div class="eyebrow">Personal banking · Demo account</div><h1>Customer profile</h1><div class="subtle">Manage the details of your fictional demo customer.</div></div></header>
+    <div class="banner"><span class="dot"></span><div><strong>DEMO PROFILE ONLY</strong> — All details on this page are fictional examples. Do not enter real personal, contact or financial information. Changes are saved only in this browser on this device.</div></div>
+    <section class="profile-hero"><div class="avatar" id="avatar">AM</div><div><h2 id="heroName">Alex Morgan</h2><p id="heroEmail">alex.morgan@example.test</p></div><span class="tag">DEMO CUSTOMER</span></section>
+    <div class="layout">
+      <div>
+        <section class="card"><div class="card-head"><h3>Personal details</h3><button class="btn primary" id="editBtn">Edit profile</button></div>
+          <div class="details">
+            <div class="detail"><label>Full name</label><strong id="nameValue">Alex Morgan</strong></div>
+            <div class="detail"><label>Customer reference</label><strong>NM-DEMO-004821</strong></div>
+            <div class="detail"><label>Email address</label><strong id="emailValue">alex.morgan@example.test</strong></div>
+            <div class="detail"><label>Phone number</label><strong>+44 7700 900123 (fictional)</strong></div>
+            <div class="detail"><label>Account type</label><strong>Everyday Current — Demo</strong></div>
+            <div class="detail"><label>Customer since</label><strong>December 2026 (sample)</strong></div>
+          </div>
+        </section>
+        <section class="card"><div class="card-head"><h3>Preferences</h3><span class="pill">Browser only</span></div>
+          <div class="setting"><div><strong>Product updates</strong><p>Sample preference for this demo profile.</p></div><strong id="updatesValue">Off</strong></div>
+          <div class="setting"><div><strong>Paperless correspondence</strong><p>Demonstration setting; no messages are sent.</p></div><strong>On</strong></div>
+        </section>
+      </div>
+      <div>
+        <section class="card"><div class="card-head"><h3>Profile security</h3></div>
+          <div class="setting"><div><strong>Sign-in protection</strong><p>No login or password is configured in this demo.</p></div><span class="pill">Not enabled</span></div>
+          <div class="setting"><div><strong>Customer data</strong><p>Only the demo name, email and preference are stored locally.</p></div><span class="pill">Local demo</span></div>
+          <p class="info">This page is not an authentication system. It does not create an online customer account or store profile information on a server.</p>
+        </section>
+        <section class="card"><div class="card-head"><h3>Demo controls</h3></div><p class="info">Reset the profile to the original fictional sample details stored with this website.</p><button class="btn secondary" id="resetBtn">Reset demo profile</button></section>
+        <p class="info">NORTHMERE is currently a fictional simulator, not a bank or financial services provider. A future real customer system would require a separately designed and security-reviewed backend, appropriate legal and regulatory arrangements, privacy controls and properly managed identity and access systems.</p>
+      </div>
+    </div>
+    <footer class="info" style="text-align:center;padding:12px 0 28px">NORTHMERE · Banking, made dependable.</footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h2 id="modalTitle">Edit demo profile</h2><p>Use fictional details only. These changes stay in this browser.</p><form id="profileForm"><div class="field"><label for="fullName">Demo name</label><input id="fullName" maxlength="60" required></div><div class="field"><label for="email">Demo email</label><input id="email" type="email" maxlength="100" required></div><div class="field"><label><input id="updates" type="checkbox" style="width:auto;margin-right:7px">Enable sample product updates preference</label></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelBtn">Cancel</button><button type="submit" class="btn primary">Save demo profile</button></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  const defaults={name:"Alex Morgan",email:"alex.morgan@example.test",updates:false};
+  const storageKey="northmere-demo-profile-v1";
+  const $=id=>document.getElementById(id);
+  function loadProfile(){try{return {...defaults,...JSON.parse(localStorage.getItem(storageKey)||"{}")}}catch{return {...defaults}}}
+  let profile=loadProfile();
+  function initials(name){return name.trim().split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase()||"NM"}
+  function render(){ $("heroName").textContent=profile.name;$("nameValue").textContent=profile.name;$("heroEmail").textContent=profile.email;$("emailValue").textContent=profile.email;$("avatar").textContent=initials(profile.name);$("updatesValue").textContent=profile.updates?"On":"Off" }
+  function toast(message){$("toast").textContent=message;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2500)}
+  function openEditor(){$("fullName").value=profile.name;$("email").value=profile.email;$("updates").checked=profile.updates;$("modalBackdrop").classList.add("open");$("fullName").focus()}
+  function closeEditor(){$("modalBackdrop").classList.remove("open")}
+  $("editBtn").addEventListener("click",openEditor);$("cancelBtn").addEventListener("click",closeEditor);
+  $("modalBackdrop").addEventListener("click",event=>{if(event.target===$("modalBackdrop"))closeEditor()});
+  $("profileForm").addEventListener("submit",event=>{event.preventDefault();const name=$("fullName").value.trim(),email=$("email").value.trim();if(!name||!email){toast("Enter a demo name and email.");return}profile={name,email,updates:$("updates").checked};try{localStorage.setItem(storageKey,JSON.stringify(profile))}catch{toast("Browser storage is unavailable; changes may not persist.")}render();closeEditor();toast("Demo profile updated on this device.")});
+  $("resetBtn").addEventListener("click",()=>{profile={...defaults};try{localStorage.removeItem(storageKey)}catch{}render();toast("Demo profile reset.")});
+  render();
+</script>
+</body>
+</html>
