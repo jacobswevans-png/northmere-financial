@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="NORTHMERE — a fictional banking simulator for demonstration and learning.">
+  <title>NORTHMERE — Banking, made dependable.</title>
+  <style>
+    :root{--navy:#102b46;--navy2:#173b5d;--blue:#315f85;--ink:#172b3c;--muted:#6d7d8b;--line:#e5ebf0;--paper:#f4f7fa;--white:#fff;--green:#267653;--shadow:0 12px 34px rgba(16,43,70,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--navy);color:#fff;padding:30px 20px;display:flex;flex-direction:column}.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:3px}.tagline{color:#b8c9d8;font-size:11px;letter-spacing:1.2px;margin-top:2px}.nav{display:grid;gap:7px;margin-top:52px}.nav a{color:#c5d3df;text-decoration:none;padding:12px 14px;border-radius:8px}.nav a.active,.nav a:hover{background:#ffffff18;color:#fff}.sidebar-note{margin-top:auto;border-top:1px solid #ffffff26;padding-top:18px;color:#b8c9d8;font-size:12px}
+    main{padding:34px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.welcome h1{font:34px/1.15 Georgia,serif;margin:5px 0}.user-chip{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px}.avatar{height:34px;width:34px;display:grid;place-items:center;border-radius:50%;background:#e5edf4;color:var(--navy);font-weight:700}
+    .demo-banner{display:flex;align-items:center;gap:10px;background:#fff8e9;border:1px solid #f1dfb8;color:#75551b;padding:12px 15px;border-radius:10px;margin-bottom:22px;font-size:13px}.dot{height:8px;width:8px;border-radius:50%;background:#c48b2b;flex:none}
+    .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:23px;box-shadow:var(--shadow)}.balance-card{background:linear-gradient(130deg,var(--navy),var(--navy2));color:#fff;border:0;min-height:214px;position:relative;overflow:hidden}.balance-card:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-115px;box-shadow:0 0 0 30px #ffffff08,0 0 0 65px #ffffff06}.balance-label{color:#c4d3df;font-size:13px}.balance{font:42px Georgia,serif;margin:9px 0 20px}.account-meta{display:flex;gap:28px;color:#d3dee7;font-size:12px}.account-meta strong{display:block;color:#fff;font-size:13px;font-weight:500;margin-top:3px}.card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.card h2{font:21px Georgia,serif;margin:0}.subtle{color:var(--muted);font-size:12px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.action{border:1px solid var(--line);border-radius:10px;padding:15px 9px;background:#fff;color:var(--navy);cursor:pointer;text-align:center}.action:hover{background:#f5f8fb;border-color:#b9c9d8}.action span{display:block;font-size:22px;margin-bottom:5px}.action small{font-weight:600}
+    .section{margin-top:22px}.transactions{width:100%;border-collapse:collapse}.transactions th{text-align:left;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;padding:0 8px 12px}.transactions td{padding:14px 8px;border-top:1px solid var(--line);font-size:13px}.merchant{font-weight:600}.date{color:var(--muted);font-size:12px}.amount{text-align:right;font-weight:650;white-space:nowrap}.credit{color:var(--green)}.debit{color:var(--ink)}.status{display:inline-block;background:#edf6f1;color:var(--green);font-size:11px;padding:4px 8px;border-radius:99px}
+    .savings-row{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px}.progress{height:8px;background:#edf1f4;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;width:42%;background:var(--blue);border-radius:99px}.goal{color:var(--muted);font-size:12px;margin-top:8px}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:#07182799;z-index:5;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(440px,100%);background:#fff;border-radius:16px;padding:25px;box-shadow:0 25px 80px #0003}.modal h2{font:25px Georgia,serif;margin:0 0 6px}.modal p{color:var(--muted);font-size:13px;margin:0 0 20px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:650}.field input{padding:12px;border:1px solid var(--line);border-radius:8px;width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.btn{border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:650}.btn.primary{background:var(--navy);color:#fff}.btn.secondary{background:#edf1f5;color:var(--ink)}.notice{font-size:12px;color:var(--muted);margin-top:14px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:9px;display:none;z-index:8;box-shadow:var(--shadow)}
+    @media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:17px 20px;flex-direction:row;align-items:center;justify-content:space-between}.nav{display:flex;margin:0;gap:2px}.nav a{padding:9px;font-size:12px}.sidebar-note{display:none}main{padding-top:25px}.grid{grid-template-columns:1fr}}
+    @media(max-width:540px){.sidebar{display:block}.nav{margin-top:14px;overflow:auto}.nav a{white-space:nowrap}.topbar{align-items:flex-start}.welcome h1{font-size:29px}.user-chip{padding:6px}.user-chip .user-name{display:none}.balance{font-size:37px}.card{padding:18px}.transactions th:nth-child(3),.transactions td:nth-child(3){display:none}.account-meta{gap:18px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div><div class="brand">NORTHMERE</div><div class="tagline">BANKING, MADE DEPENDABLE.</div></div>
+    <nav class="nav" aria-label="Main navigation"><a class="active" href="#overview">Overview</a><a href="#transactions">Transactions</a><a href="#savings">Savings</a></nav>
+    <div class="sidebar-note">A fictional banking experience.<br>For demonstration only.</div>
+  </aside>
+  <main id="overview">
+    <header class="topbar">
+      <div class="welcome"><div class="eyebrow">Personal banking · Demo account</div><h1>Good afternoon</h1><div class="subtle">Here is your account overview.</div></div>
+      <div class="user-chip"><div class="avatar">JD</div><span class="user-name">Demo Customer</span></div>
+    </header>
+    <div class="demo-banner"><span class="dot"></span><strong>DEMO MODE</strong> — This is a fictional simulator. No real money or payments are involved.</div>
+    <section class="grid" aria-label="Account summary">
+      <article class="card balance-card"><div class="balance-label">Available demo balance</div><div class="balance" id="balance">£5,000.00</div><div class="account-meta"><div>ACCOUNT TYPE<strong>Everyday Current</strong></div><div>ACCOUNT NUMBER<strong>•••• 4821</strong></div><div>STATUS<strong>Demo active</strong></div></div></article>
+      <article class="card"><div class="card-heading"><h2>Quick actions</h2><span class="subtle">Simulator</span></div><div class="actions"><button class="action" id="transferBtn"><span>↗</span><small>Transfer</small></button><button class="action" id="depositBtn"><span>＋</span><small>Add funds</small></button><button class="action" id="cardBtn"><span>▤</span><small>My card</small></button></div><p class="notice">Actions change only the fictional balance shown in this demo.</p></article>
+    </section>
+    <section class="card section" id="transactions"><div class="card-heading"><h2>Recent transactions</h2><span class="subtle" id="transactionCount">3 entries</span></div><table class="transactions"><thead><tr><th>Details</th><th>Date</th><th>Status</th><th style="text-align:right">Amount</th></tr></thead><tbody id="transactionRows"><tr><td><div class="merchant">Opening demo balance</div><div class="date">NORTHMERE simulator</div></td><td>Today</td><td><span class="status">Completed</span></td><td class="amount credit">+£5,000.00</td></tr><tr><td><div class="merchant">Coffee House</div><div class="date">Demo purchase</div></td><td>Yesterday</td><td><span class="status">Completed</span></td><td class="amount debit">−£4.50</td></tr><tr><td><div class="merchant">Monthly allowance</div><div class="date">24 Dec 2026</div><td>24 Dec</td><td><span class="status">Completed</span></td><td class="amount credit">+£250.00</td></tr></tbody></table></section>
+    <section class="card section" id="savings"><div class="card-heading"><h2>Rainy Day Saver</h2><span class="subtle">Demo savings pot</span></div><div class="savings-row"><strong id="savingsAmount">£1,250.00</strong><span class="subtle">Goal: £3,000.00</span></div><div class="progress"><span></span></div><div class="goal">42% of your fictional savings goal</div></section>
+    <footer class="notice" style="text-align:center;padding:28px 0">NORTHMERE is a fictional banking simulator and is not a bank or financial services provider. No real accounts, deposits, transfers or payment services are offered.</footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h2 id="modalTitle">Demo transfer</h2><p id="modalDescription">Move fictional funds within this simulator.</p><form id="demoForm"><div class="field"><label for="description">Description</label><input id="description" maxlength="32" value="Demo transfer" required></div><div class="field"><label for="amount">Amount (£)</label><input id="amount" type="number" min="0.01" max="5000" step="0.01" placeholder="0.00" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelBtn">Cancel</button><button type="submit" class="btn primary">Confirm demo action</button></div></form><div class="notice">Nothing is sent to another person or financial institution.</div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  let balance=5000;
+  const balanceEl=document.getElementById('balance'), rows=document.getElementById('transactionRows');
+  const backdrop=document.getElementById('modalBackdrop'), form=document.getElementById('demoForm');
+  let mode='transfer', entries=3;
+  function money(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function toast(message){const el=document.getElementById('toast');el.textContent=message;el.style.display='block';setTimeout(()=>el.style.display='none',2600)}
+  function openModal(nextMode){mode=nextMode;document.getElementById('modalTitle').textContent=nextMode==='transfer'?'Demo transfer':'Add fictional funds';document.getElementById('modalDescription').textContent=nextMode==='transfer'?'Subtract a fictional amount from this demo account.':'Add a fictional amount to this demo account.';document.getElementById('amount').max=nextMode==='transfer'?balance:10000;document.getElementById('amount').value='';backdrop.classList.add('open');document.getElementById('description').focus()}
+  function closeModal(){backdrop.classList.remove('open')}
+  document.getElementById('transferBtn').addEventListener('click',()=>openModal('transfer'));
+  document.getElementById('depositBtn').addEventListener('click',()=>openModal('deposit'));
+  document.getElementById('cardBtn').addEventListener('click',()=>toast('Virtual card preview will be added in a future update.'));
+  document.getElementById('cancelBtn').addEventListener('click',closeModal);
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();const amount=Number(document.getElementById('amount').value),description=document.getElementById('description').value.trim()||'Demo activity';
+    if(!Number.isFinite(amount)||amount<=0){toast('Enter a valid amount.');return}
+    if(mode==='transfer'&&amount>balance){toast('The demo balance is too low.');return}
+    if(mode==='deposit'&&amount>10000){toast('Demo additions are limited to £10,000.');return}
+    balance+=mode==='transfer'?-amount:amount;balanceEl.textContent=money(balance);
+    const tr=document.createElement('tr'), sign=mode==='transfer'?'−':'+', cls=mode==='transfer'?'debit':'credit';
+    tr.innerHTML='<td><div class="merchant"></div><div class="date">NORTHMERE simulator</div></td><td>Today</td><td><span class="status">Completed</span></td><td class="amount '+cls+'"></td>';
+    tr.querySelector('.merchant').textContent=description;tr.querySelector('.amount').textContent=sign+money(amount);rows.prepend(tr);entries++;document.getElementById('transactionCount').textContent=entries+' entries';closeModal();form.reset();toast('Demo balance updated. No real money moved.');
+  });
+</script>
+</body>
+</html>
