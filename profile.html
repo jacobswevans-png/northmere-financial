@@ -59,13 +59,13 @@
     <footer class="info" style="text-align:center;padding:12px 0 28px">NORTHMERE · Banking, made dependable.</footer>
   </main>
 </div>
-<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h2 id="modalTitle">Edit demo profile</h2><p>Use fictional details only. These changes stay in this browser.</p><form id="profileForm"><div class="field"><label for="fullName">Demo name</label><input id="fullName" maxlength="60" required></div><div class="field"><label for="email">Demo email</label><input id="email" type="email" maxlength="100" required></div><div class="field"><label><input id="updates" type="checkbox" style="width:auto;margin-right:7px">Enable sample product updates preference</label></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelBtn">Cancel</button><button type="submit" class="btn primary">Save demo profile</button></div></form></div></div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h2 id="modalTitle">Edit demo profile</h2><p>Use fictional details only. These changes stay in this browser.</p><form id="profileForm"><div class="field"><label for="fullName">Demo name</label><input id="fullName" maxlength="60" required></div><div class="field"><label for="email">Demo email</label><input id="email" type="email" maxlength="100" pattern=".+@.+\.test" title="Use a fictional email address ending in .test" required></div><div class="field"><label><input id="updates" type="checkbox" style="width:auto;margin-right:7px">Enable sample product updates preference</label></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelBtn">Cancel</button><button type="submit" class="btn primary">Save demo profile</button></div></form></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
   const defaults={name:"Alex Morgan",email:"alex.morgan@example.test",updates:false};
   const storageKey="northmere-demo-profile-v1";
   const $=id=>document.getElementById(id);
-  function loadProfile(){try{return {...defaults,...JSON.parse(localStorage.getItem(storageKey)||"{}")}}catch{return {...defaults}}}
+  function loadProfile(){try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(!saved||typeof saved!=="object"||Array.isArray(saved))return {...defaults};return {name:typeof saved.name==="string"&&saved.name.trim()?saved.name:defaults.name,email:typeof saved.email==="string"&&saved.email.toLowerCase().endsWith(".test")?saved.email:defaults.email,updates:saved.updates===true}}catch{return {...defaults}}}
   let profile=loadProfile();
   function initials(name){return name.trim().split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase()||"NM"}
   function render(){ $("heroName").textContent=profile.name;$("nameValue").textContent=profile.name;$("heroEmail").textContent=profile.email;$("emailValue").textContent=profile.email;$("avatar").textContent=initials(profile.name);$("updatesValue").textContent=profile.updates?"On":"Off" }
@@ -74,7 +74,7 @@
   function closeEditor(){$("modalBackdrop").classList.remove("open")}
   $("editBtn").addEventListener("click",openEditor);$("cancelBtn").addEventListener("click",closeEditor);
   $("modalBackdrop").addEventListener("click",event=>{if(event.target===$("modalBackdrop"))closeEditor()});
-  $("profileForm").addEventListener("submit",event=>{event.preventDefault();const name=$("fullName").value.trim(),email=$("email").value.trim();if(!name||!email){toast("Enter a demo name and email.");return}profile={name,email,updates:$("updates").checked};try{localStorage.setItem(storageKey,JSON.stringify(profile))}catch{toast("Browser storage is unavailable; changes may not persist.")}render();closeEditor();toast("Demo profile updated on this device.")});
+  $("profileForm").addEventListener("submit",event=>{event.preventDefault();const name=$("fullName").value.trim(),email=$("email").value.trim();if(!name||!email.toLowerCase().endsWith(".test")){toast("Use a demo name and a fictional email ending in .test.");return}profile={name,email,updates:$("updates").checked};try{localStorage.setItem(storageKey,JSON.stringify(profile))}catch{toast("Browser storage is unavailable; changes may not persist.")}render();closeEditor();toast("Demo profile updated on this device.")});
   $("resetBtn").addEventListener("click",()=>{profile={...defaults};try{localStorage.removeItem(storageKey)}catch{}render();toast("Demo profile reset.")});
   render();
 </script>
