@@ -8,6 +8,21 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.shell{width:min(1120px,calc(100% - 40px));margin:auto}.top{background:var(--navy);color:#fff}.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:23px 0}.brand{font:700 25px Georgia,serif;letter-spacing:2px}.tag{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#c9d8e8}.nav{display:flex;flex-wrap:wrap;gap:8px}.nav a{text-decoration:none;color:#dce6f0;padding:8px 12px;border-radius:6px;font-size:13px}.nav a:hover,.nav a.active{background:#ffffff1b;color:#fff}.hero{padding:60px 0 65px}.eyebrow{color:#c5d5e6;text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:700}.hero h1{font:clamp(38px,6vw,56px)/1.1 Georgia,serif;margin:13px 0}.hero p{max-width:680px;color:#d7e1ec;margin:0;font-size:16px}.main{padding:38px 0 70px}.notice{background:#fff;border:1px solid var(--line);border-left:4px solid #9babc0;border-radius:9px;padding:15px 18px;color:var(--muted);font-size:13px;margin-bottom:30px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:25px}.icon{height:38px;width:38px;border-radius:9px;background:var(--pale);display:grid;place-items:center;color:var(--navy);font-weight:700;font-size:17px}.card h2{font:23px Georgia,serif;margin:15px 0 6px}.card p{color:var(--muted);font-size:13px;margin:0 0 16px}.status{display:inline-block;border-radius:5px;padding:5px 9px;background:#edf0f3;color:#586777;font-size:11px;font-weight:700;letter-spacing:.3px}.section{margin-top:44px}.section h2{font:29px Georgia,serif;margin:0 0 12px}.section>p{color:var(--muted);max-width:740px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.step{background:#fff;border:1px solid var(--line);border-radius:9px;padding:19px}.step strong{display:block;font-size:14px;margin-bottom:5px}.step p{font-size:12px;color:var(--muted);margin:0}.safety{margin-top:30px;background:var(--pale);padding:25px;border-radius:11px}.safety h2{font:23px Georgia,serif;margin:0 0 7px}.safety p{font-size:13px;color:#536579;margin:0}.link{display:inline-block;margin-top:20px;color:var(--navy);font-size:13px;font-weight:700;text-decoration:none}.link:hover{text-decoration:underline}.footer{background:#0c223d;color:#c7d4e2;padding:24px 0;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer strong{color:#fff}
 @media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:45px 0 50px}}@media(max-width:480px){.shell{width:min(100% - 28px,1120px)}.card{padding:20px}}
 </style>
+<style id="northmere-mobile-app">
+@media(max-width:760px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  .nm-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #dce4ec;box-shadow:0 -8px 24px rgba(16,43,70,.08);backdrop-filter:blur(14px)}
+  .nm-app-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;color:#647386;text-decoration:none;font:600 10px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:9px}
+  .nm-app-nav a .nm-icon{font-size:19px;line-height:1.2}
+  .nm-app-nav a[aria-current="page"]{color:#102b46;background:#eaf0f6}
+}
+@media(min-width:761px){.nm-app-nav{display:none}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <header class="top"><div class="shell"><div class="topbar"><div><div class="brand">NORTHMERE</div><div class="tag">Banking, made dependable.</div></div><nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a class="active" href="contact.html" aria-current="page">Contact</a><a href="privacy.html">Privacy &amp; Security</a></nav></div><div class="hero"><div class="eyebrow">Get in touch</div><h1>Contact NORTHMERE</h1><p>We believe communication should be clear and straightforward. This page outlines the contact options planned for the project and what is currently available.</p></div></div></header>
@@ -27,4 +42,22 @@
 <section class="safety"><h2>Important safety reminder</h2><p>This prototype is not a bank and does not provide financial services. Never share passwords, one-time codes, card details, bank details or identity documents through this website. Any future real financial service would need the appropriate UK regulatory permissions or regulated partners, alongside suitable customer protections.</p></section>
 </main>
 <footer class="footer"><div class="shell footer-inner"><span><strong>NORTHMERE</strong> · Banking, made dependable.</span><span>Independent concept · Contact channels not yet available</span></div></footer>
+<nav class="nm-app-nav" aria-label="App navigation">
+<a href="/index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a href="/transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
+<a href="/savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
+<a href="/profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
+<a href="/install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
+</nav>
+<script>
+(()=> {
+ const current=location.pathname.split("/").pop()||"index.html";
+ document.querySelectorAll(".nm-app-nav a").forEach(link=>{
+   if(link.getAttribute("href").endsWith(current))link.setAttribute("aria-current","page");
+ });
+ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+   window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+ }
+})();
+</script>
 </body></html>
