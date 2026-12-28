@@ -6,6 +6,14 @@
 <link rel="manifest" href="/manifest.webmanifest"><title>Install NORTHMERE</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#172b3c;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:#102b46;color:white;padding:26px 20px}.wrap{width:min(760px,calc(100% - 36px));margin:auto}.brand{font-weight:800;letter-spacing:3px}.top p{color:#d3dfeb}.card{background:white;border:1px solid #e1e8ef;border-radius:14px;padding:22px;margin:18px 0}h1{font-size:34px;margin:18px 0 6px}h2{font-size:20px;color:#102b46;margin:0 0 8px}a{color:#174e79}li{margin:8px 0}.btn{border:0;border-radius:9px;background:#102b46;color:white;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer}#installButton[hidden]{display:none}.note{font-size:13px;color:#647386}
+
+.store-links{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.store-btn{display:flex;flex-direction:column;justify-content:center;min-width:190px;min-height:58px;padding:9px 18px;border-radius:10px;background:#102b46;color:#fff;text-decoration:none;border:1px solid #102b46;line-height:1.2}
+.store-btn:hover{background:#1a4164}
+.store-btn .store-kicker{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#d3dfeb}
+.store-btn strong{font-size:18px}
+@media(max-width:440px){.store-btn{width:100%}}
+
 </style><style id="northmere-mobile-app">
 @media(max-width:760px){
   body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
@@ -49,6 +57,19 @@
 <main class="wrap">
 <section class="card"><h2>Install on Android</h2><ol><li>Open the NORTHMERE website in Chrome.</li><li>Tap the browser menu (three dots).</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>, if shown.</li><li>Follow the on-screen instructions.</li></ol></section>
 <section class="card"><h2>Install on iPhone or iPad</h2><ol><li>Open the NORTHMERE website in Safari.</li><li>Tap the Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol></section>
+<section class="card">
+<h2>Get NORTHMERE</h2>
+<p>Find NORTHMERE in your device's app store.</p>
+<div class="store-links">
+<a class="store-btn" href="https://play.google.com/store/search?q=NORTHMERE&amp;c=apps" target="_blank" rel="noopener noreferrer">
+<span class="store-kicker">GET IT ON</span><strong>Google Play</strong>
+</a>
+<a class="store-btn" href="https://apps.apple.com/gb/search?term=NORTHMERE" target="_blank" rel="noopener noreferrer">
+<span class="store-kicker">Download on the</span><strong>App Store</strong>
+</a>
+</div>
+<p class="note">These buttons open store search results. NORTHMERE does not currently have a published app listing.</p>
+</section>
 <section class="card"><h2>Install from this browser</h2><p>Your browser may offer a direct install option.</p><button class="btn" id="installButton" hidden>Install NORTHMERE</button><p class="note" id="installStatus" aria-live="polite">If no install button appears, use the browser steps above.</p></section>
 <section class="card"><h2>Important demo notice</h2><p>NORTHMERE is a prototype, not a bank or financial service. Balances and transactions are fictional. Do not enter real personal, card, bank or login information.</p><p><a href="/">Return to NORTHMERE</a></p></section>
 </main>
