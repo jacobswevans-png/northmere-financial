@@ -76,12 +76,21 @@
 .nm-card-copy strong{color:var(--ink)}
 @media(max-width:700px){.demo-card-section{grid-template-columns:1fr}.nm-virtual-card{min-height:195px;padding:20px}.nm-card-number{font-size:15px}}
 </style>
+
+<style id="northmere-recent-activity">
+.activity-link,.activity-footer a{color:#D41483;text-decoration:none;font-size:12px;font-weight:700}
+.activity-link:hover,.activity-footer a:hover{text-decoration:underline}
+.category-pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#f9e8f2;color:#8d145d;font-size:10px;font-weight:650;white-space:nowrap}
+.status.outgoing{background:#f0f2f5;color:#586575}
+.activity-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:13px;margin-top:5px}
+@media(max-width:650px){.transactions th:nth-child(2),.transactions td:nth-child(2){display:none}.activity-link{white-space:nowrap}}
+</style>
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
     <div><div class="brand">NORTHMERE</div><div class="tagline">BANKING, MADE DEPENDABLE.</div></div>
-    <nav class="nav" aria-label="Main navigation"><a class="active" href="#overview">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="cards.html">Cards</a><a href="cards.html">Cards</a><a href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a><a href="install.html">Install app</a></nav>
+    <nav class="nav" aria-label="Main navigation"><a class="active" href="#overview">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="cards.html">Cards</a><a href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a><a href="install.html">Install app</a></nav>
     <div class="sidebar-note">A fictional banking experience.<br>For demonstration only.</div>
   </aside>
   <main id="overview">
@@ -107,7 +116,15 @@
         <div class="nm-card-bottom"><div><div class="nm-card-holder">DEMO CUSTOMER</div><div class="nm-card-expiry">VALID THRU<strong>-- / --</strong></div></div><span class="nm-card-mark">SAMPLE</span></div>
       </div>
     </section>
-    <section class="card section" id="transactions"><div class="card-heading"><h2>Recent transactions</h2><span class="subtle" id="transactionCount">3 entries</span></div><table class="transactions"><thead><tr><th>Details</th><th>Date</th><th>Status</th><th style="text-align:right">Amount</th></tr></thead><tbody id="transactionRows"><tr><td><div class="merchant">Opening demo balance</div><div class="date">NORTHMERE simulator</div></td><td>Today</td><td><span class="status">Completed</span></td><td class="amount credit">+£5,000.00</td></tr><tr><td><div class="merchant">Coffee House</div><div class="date">Demo purchase</div></td><td>Yesterday</td><td><span class="status">Completed</span></td><td class="amount debit">−£4.50</td></tr><tr><td><div class="merchant">Monthly allowance</div><div class="date">24 Dec 2026</div><td>24 Dec</td><td><span class="status">Completed</span></td><td class="amount credit">+£250.00</td></tr></tbody></table></section>
+    <section class="card section" id="transactions" aria-label="Recent demo activity">
+      <div class="card-heading"><div><h2>Recent activity</h2><span class="subtle">A quick look at your demo account</span></div><a class="activity-link" href="transactions.html">View all activity →</a></div>
+      <div class="table-wrap"><table class="transactions"><thead><tr><th>Details</th><th>Category</th><th>Date</th><th>Type</th><th style="text-align:right">Amount</th></tr></thead><tbody id="transactionRows">
+      <tr><td><div class="merchant">Opening demo balance</div><div class="date">NORTHMERE simulator</div></td><td><span class="category-pill">Account</span></td><td>Today</td><td><span class="status">Money in</span></td><td class="amount credit">+£5,000.00</td></tr>
+      <tr><td><div class="merchant">Coffee House</div><div class="date">Example card purchase</div></td><td><span class="category-pill">Food &amp; drink</span></td><td>Yesterday</td><td><span class="status outgoing">Money out</span></td><td class="amount debit">−£4.50</td></tr>
+      <tr><td><div class="merchant">Monthly allowance</div><div class="date">Fictional incoming payment</div></td><td><span class="category-pill">Income</span></td><td>24 Dec</td><td><span class="status">Money in</span></td><td class="amount credit">+£250.00</td></tr>
+      </tbody></table></div>
+      <div class="activity-footer"><span class="subtle" id="transactionCount">3 fictional entries</span><a href="transactions.html">Explore transaction history</a></div>
+    </section>
     <section class="card section" id="savings"><div class="card-heading"><h2>Rainy Day Saver</h2><span class="subtle">Demo savings pot</span></div><div class="savings-row"><strong id="savingsAmount">£1,250.00</strong><span class="subtle">Goal: £3,000.00</span></div><div class="progress"><span></span></div><div class="goal">42% of your fictional savings goal</div></section>
     <footer class="notice" style="text-align:center;padding:28px 0">NORTHMERE is a fictional banking simulator and is not a bank or financial services provider. No real accounts, deposits, transfers or payment services are offered.</footer>
   </main>
@@ -135,15 +152,15 @@
     if(mode==='deposit'&&amount>10000){toast('Demo additions are limited to £10,000.');return}
     balance+=mode==='transfer'?-amount:amount;balanceEl.textContent=money(balance);
     const tr=document.createElement('tr'), sign=mode==='transfer'?'−':'+', cls=mode==='transfer'?'debit':'credit';
-    tr.innerHTML='<td><div class="merchant"></div><div class="date">NORTHMERE simulator</div></td><td>Today</td><td><span class="status">Completed</span></td><td class="amount '+cls+'"></td>';
-    tr.querySelector('.merchant').textContent=description;tr.querySelector('.amount').textContent=sign+money(amount);rows.prepend(tr);entries++;document.getElementById('transactionCount').textContent=entries+' entries';closeModal();form.reset();toast('Demo balance updated. No real money moved.');
+    const category=mode==='transfer'?'Transfer':'Demo top-up', typeLabel=mode==='transfer'?'Money out':'Money in';
+    tr.innerHTML='<td><div class="merchant"></div><div class="date">NORTHMERE simulator</div></td><td><span class="category-pill">'+category+'</span></td><td>Today</td><td><span class="status '+(mode==='transfer'?'outgoing':'')+'">'+typeLabel+'</span></td><td class="amount '+cls+'"></td>';
+    tr.querySelector('.merchant').textContent=description;tr.querySelector('.amount').textContent=sign+money(amount);rows.prepend(tr);entries++;document.getElementById('transactionCount').textContent=entries+' fictional entries';closeModal();form.reset();toast('Demo balance updated. No real money moved.');
   });
 </script>
 <nav class="nm-app-nav" aria-label="App navigation">
 <a href="index.html"><span class="nm-icon" aria-hidden="true">⌂</span><span>Home</span></a>
 <a href="transactions.html"><span class="nm-icon" aria-hidden="true">↔</span><span>Activity</span></a>
 <a href="savings.html"><span class="nm-icon" aria-hidden="true">◇</span><span>Savings</span></a>
-<a href="cards.html"><span class="nm-icon" aria-hidden="true">▤</span><span>Cards</span></a>
 <a href="cards.html"><span class="nm-icon" aria-hidden="true">▤</span><span>Cards</span></a>
 <a href="profile.html"><span class="nm-icon" aria-hidden="true">○</span><span>Profile</span></a>
 <a href="install.html"><span class="nm-icon" aria-hidden="true">↓</span><span>Install</span></a>
