@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243d">
+  <title>Privacy &amp; Security | NORTHMERE</title>
+  <style>
+    :root{color-scheme:light;--navy:#10243d;--ink:#203247;--muted:#64748b;--line:#dce4ec;--paper:#f4f7fa;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+    .top{background:var(--navy);color:white}.shell{width:min(1100px,calc(100% - 36px));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;flex-wrap:wrap}
+    .brand{font-size:20px;font-weight:700;letter-spacing:3px}.tag{font-size:12px;color:#c4d0dc;letter-spacing:.5px}
+    .nav{display:flex;gap:8px 18px;flex-wrap:wrap}.nav a{color:#dce6ef;text-decoration:none;font-size:13px}.nav a:hover,.nav a.active{color:white;text-decoration:underline;text-underline-offset:5px}
+    .hero{padding:44px 0 54px;max-width:760px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#b9c9d8;font-weight:700}
+    h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:12px 0 14px;color:white}.hero p{color:#d2dce6;font-size:17px;margin:0}
+    main{width:min(900px,calc(100% - 36px));margin:34px auto 70px}.notice{background:#eaf0f5;border-left:4px solid var(--navy);padding:18px 20px;border-radius:6px;margin-bottom:22px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px;margin:16px 0;box-shadow:0 3px 14px #10243d08}
+    h2{font-size:20px;color:var(--navy);margin:0 0 10px}h3{font-size:15px;color:var(--navy);margin:18px 0 5px}
+    p{margin:8px 0;color:#405268}ul{padding-left:22px;color:#405268;margin:8px 0}li{margin:6px 0}.muted{font-size:13px;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+    @media(max-width:650px){.topbar{align-items:flex-start;flex-direction:column}.hero{padding:30px 0 38px}.card{padding:19px}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="shell">
+    <div class="topbar">
+      <div><div class="brand">NORTHMERE</div><div class="tag">Banking, made dependable.</div></div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a href="settings.html">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="active" href="privacy.html" aria-current="page">Privacy &amp; Security</a>
+      </nav>
+    </div>
+    <div class="hero"><div class="eyebrow">Your information matters</div><h1>Privacy &amp; Security</h1><p>Clear information about what this NORTHMERE demonstration does, what it stores in your browser, and what it does not provide.</p></div>
+  </div></header>
+
+  <main>
+    <div class="notice"><strong>Important: NORTHMERE is currently a demonstration prototype, not a bank or live financial service.</strong><p>This page describes the current demo accurately. It is not a complete legal privacy notice for a live service, and it does not claim that security certifications or regulated protections are in place.</p></div>
+
+    <section class="card">
+      <h2>1. What the current demo does</h2>
+      <p>The dashboard and transaction history use fictional example information. The prototype does not open real customer accounts, connect to banks, move money, process payments, or provide financial services.</p>
+      <p>There is no customer-record database or account-authentication system behind these demonstration pages.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Information stored in your browser</h2>
+      <p>Some features save demonstration preferences locally on the device and browser you use:</p>
+      <ul>
+        <li><strong>Profile:</strong> information you enter into the demo profile is saved in that browser's local storage.</li>
+        <li><strong>Settings:</strong> appearance and other demo preferences are saved in local storage.</li>
+        <li><strong>Savings:</strong> changes to the sample savings progress are held temporarily in the page and reset when it is refreshed.</li>
+      </ul>
+      <p>Browser local storage can remain on your device after you close the page. Anyone with access to that browser profile or device may be able to view it. Avoid entering real personal information.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. What you should never enter</h2>
+      <p>Do not enter real or sensitive information into this prototype, including:</p>
+      <ul>
+        <li>Bank or card numbers, security codes, or payment details.</li>
+        <li>Passwords, one-time passcodes, or account recovery details.</li>
+        <li>Identity documents, home addresses, or real financial records.</li>
+        <li>Personal information belonging to someone else.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Current security limitations</h2>
+      <p>This is a front-end demonstration. It does not currently provide real account authentication, bank connections, payment processing, live notifications, or a customer support operation.</p>
+      <p>No claim is being made that the prototype has undergone an independent security audit, holds a security certification, or implements the protections required for a live financial service. Do not treat it as a secure place to store sensitive information.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Principles for future development</h2>
+      <p>If NORTHMERE develops into a real service, privacy and security must be designed and independently assessed before launch. Intended principles include:</p>
+      <ul>
+        <li><strong>Data minimisation:</strong> collect only information genuinely needed for a clearly explained purpose.</li>
+        <li><strong>Transparency:</strong> explain what is collected, why it is used, and how long it is kept.</li>
+        <li><strong>Access controls:</strong> limit access to information to properly authorised people and systems.</li>
+        <li><strong>Secure development:</strong> carry out appropriate testing, monitoring, and independent reviews.</li>
+        <li><strong>Responsible retention:</strong> define appropriate retention and deletion processes.</li>
+        <li><strong>Incident readiness:</strong> establish procedures for investigating and responding to security incidents.</li>
+      </ul>
+      <p class="muted">These are future design principles, not a statement that the controls have already been implemented.</p>
+    </section>
+
+    <section class="card">
+      <h2>6. Legal and regulatory requirements</h2>
+      <p>A future UK service would need to assess and meet applicable data-protection requirements, including the UK GDPR and Data Protection Act 2018. Any regulated financial activities would also require the appropriate regulatory permissions or properly authorised partners, alongside suitable operational and customer safeguards.</p>
+      <p>This prototype does not hold those permissions and must not be used as a live financial service.</p>
+    </section>
+
+    <section class="card">
+      <h2>7. Questions about this prototype</h2>
+      <p>For information about the demonstration, visit the Help &amp; Support page. NORTHMERE does not currently operate a live privacy-request or customer-support channel.</p>
+      <p><a href="support.html">Visit Help &amp; Support</a> · <a href="about.html">About NORTHMERE</a></p>
+    </section>
+
+    <footer><div class="shell">NORTHMERE · Banking, made dependable.<br>Concept and demonstration only. No real financial services are provided.</div></footer>
+  </main>
+</body>
+</html>

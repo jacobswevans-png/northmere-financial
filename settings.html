@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b4e">
+<title>Settings | NORTHMERE</title>
+<style>
+:root{--navy:#102b4e;--navy2:#183b63;--ink:#172536;--muted:#647386;--line:#e2e8ef;--paper:#f4f7fa;--white:#fff;--soft:#edf3f8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s}a{color:inherit}.shell{width:min(1120px,calc(100% - 40px));margin:auto}.top{background:var(--navy);color:white}.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:23px 0}.brand{font:700 25px Georgia,serif;letter-spacing:2px}.tag{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#c9d8e8}.nav{display:flex;flex-wrap:wrap;gap:8px}.nav a{text-decoration:none;color:#dce6f0;padding:8px 12px;border-radius:6px;font-size:13px}.nav a:hover,.nav a.active{background:#ffffff1b;color:white}.hero{padding:42px 0 48px}.eyebrow{color:#c5d5e6;text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:700}.hero h1{font:clamp(34px,5vw,46px)/1.12 Georgia,serif;margin:10px 0}.hero p{max-width:650px;color:#d7e1ec;margin:0}.main{padding:28px 0 65px}.notice{background:var(--white);border:1px solid var(--line);border-left:4px solid #9babc0;border-radius:9px;padding:14px 17px;color:var(--muted);font-size:13px;margin-bottom:24px}.layout{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}.side,.panel{background:var(--white);border:1px solid var(--line);border-radius:10px}.side{padding:12px}.side a{display:block;text-decoration:none;padding:10px 12px;border-radius:7px;color:var(--muted);font-size:13px}.side a:hover,.side a.active{background:var(--soft);color:var(--navy);font-weight:650}.content{display:grid;gap:16px}.panel{padding:22px}.panel h2{font:23px Georgia,serif;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.setting{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;border-top:1px solid var(--line)}.setting:first-of-type{border-top:0}.setting strong{display:block;font-size:14px}.setting small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.switch{position:relative;display:inline-flex;align-items:center;flex:none}.switch input{position:absolute;opacity:0;width:1px;height:1px}.track{width:46px;height:26px;border-radius:20px;background:#c6d0db;display:block;position:relative;transition:.2s;cursor:pointer}.track:after{content:"";position:absolute;width:20px;height:20px;top:3px;left:3px;background:white;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #0002}.switch input:checked+.track{background:var(--navy2)}.switch input:checked+.track:after{transform:translateX(20px)}.switch input:focus-visible+.track{outline:3px solid #9bb6d1;outline-offset:3px}.select{padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);font:inherit;font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.btn{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:7px;padding:10px 14px;font:600 13px inherit;cursor:pointer}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn:hover{filter:brightness(.96)}.status{min-height:20px;color:var(--muted);font-size:12px;margin:10px 0 0}.footer{background:#0c223d;color:#c7d4e2;padding:24px 0;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer strong{color:white}
+body.dark{--paper:#111c2a;--white:#19283a;--ink:#edf3f8;--muted:#b1bfce;--line:#34465b;--soft:#253a52}body.dark .select,body.dark .btn{background:#203249;color:#edf3f8;border-color:#40546b}body.dark .btn.primary{background:#dce8f5;color:#102b4e}
+body.compact .panel{padding:15px}body.compact .setting{padding:10px 0}
+@media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:4px}.side a{white-space:nowrap}.shell{width:min(100% - 28px,1120px)}}@media(max-width:480px){.setting{align-items:flex-start}.select{max-width:140px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><div class="topbar"><div><div class="brand">NORTHMERE</div><div class="tag">Banking, made dependable.</div></div><nav class="nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="transactions.html">Transactions</a><a href="savings.html">Savings</a><a href="profile.html">Profile</a><a href="support.html">Help &amp; Support</a><a class="active" href="settings.html" aria-current="page">Settings</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy &amp; Security</a></nav></div><div class="hero"><div class="eyebrow">Your preferences</div><h1>Settings</h1><p>Adjust the appearance and example preferences for this NORTHMERE demonstration.</p></div></div></header>
+<main class="shell main">
+<div class="notice"><strong>Demonstration settings.</strong> These preferences apply only to this browser on this device. They do not control a real bank account, payment service, or customer notification system.</div>
+<div class="layout">
+<aside class="side" aria-label="Settings sections"><a class="active" href="#appearance">Appearance</a><a href="#notifications">Notifications</a><a href="#preferences">Preferences</a><a href="#demo">Demo data</a></aside>
+<div class="content">
+<section class="panel" id="appearance"><h2>Appearance</h2><p class="sub">Choose how the demonstration looks on this device.</p>
+<div class="setting"><div><strong>Dark appearance</strong><small>Use a darker colour scheme for this page.</small></div><label class="switch"><input id="darkMode" type="checkbox" aria-label="Enable dark appearance"><span class="track"></span></label></div>
+<div class="setting"><div><strong>Compact layout</strong><small>Reduce spacing between settings panels.</small></div><label class="switch"><input id="compactMode" type="checkbox" aria-label="Enable compact layout"><span class="track"></span></label></div>
+</section>
+<section class="panel" id="notifications"><h2>Notifications</h2><p class="sub">These are preference examples only. No messages or alerts are sent.</p>
+<div class="setting"><div><strong>Product updates</strong><small>Example preference for announcements.</small></div><label class="switch"><input id="productUpdates" type="checkbox" aria-label="Product updates preference"><span class="track"></span></label></div>
+<div class="setting"><div><strong>Activity reminders</strong><small>Example preference for account activity reminders.</small></div><label class="switch"><input id="activityReminders" type="checkbox" aria-label="Activity reminders preference"><span class="track"></span></label></div>
+</section>
+<section class="panel" id="preferences"><h2>Regional preferences</h2><p class="sub">Display choices for this fictional interface.</p>
+<div class="setting"><div><strong>Display currency</strong><small>The prototype currently uses pounds sterling in its sample content.</small></div><select class="select" id="currency" aria-label="Display currency"><option value="GBP">GBP (£)</option><option value="EUR">EUR (€) — preference example</option><option value="USD">USD ($) — preference example</option></select></div>
+<div class="setting"><div><strong>Date format</strong><small>Choose how example dates are presented.</small></div><select class="select" id="dateFormat" aria-label="Date format"><option value="uk">DD/MM/YYYY</option><option value="iso">YYYY-MM-DD</option><option value="us">MM/DD/YYYY</option></select></div>
+</section>
+<section class="panel" id="demo"><h2>Demo data</h2><p class="sub">Manage only the preference values saved by this settings page.</p>
+<div class="setting"><div><strong>Reset settings</strong><small>Restore this page's preferences to their original values.</small></div><button class="btn" id="reset">Reset preferences</button></div>
+<p class="status" id="status" role="status" aria-live="polite">Preferences are stored locally in this browser.</p>
+</section>
+</div></div>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span><strong>NORTHMERE</strong> · Banking, made dependable.</span><span>Fictional demonstration · No real financial services</span></div></footer>
+<script>
+const defaults={darkMode:false,compactMode:false,productUpdates:true,activityReminders:false,currency:"GBP",dateFormat:"uk"};
+const ids=Object.keys(defaults),status=document.getElementById("status");
+function load(){let saved={};try{saved=JSON.parse(localStorage.getItem("northmere-demo-settings")||"{}")}catch{}const values={...defaults,...saved};ids.forEach(id=>{const el=document.getElementById(id);if(el.type==="checkbox")el.checked=Boolean(values[id]);else el.value=values[id]});apply()}
+function apply(){document.body.classList.toggle("dark",document.getElementById("darkMode").checked);document.body.classList.toggle("compact",document.getElementById("compactMode").checked)}
+function save(){const values={};ids.forEach(id=>{const el=document.getElementById(id);values[id]=el.type==="checkbox"?el.checked:el.value});try{localStorage.setItem("northmere-demo-settings",JSON.stringify(values));status.textContent="Your demonstration preferences have been saved on this device."}catch{status.textContent="Local browser storage is unavailable; changes will last only until you leave this page."}apply()}
+ids.forEach(id=>document.getElementById(id).addEventListener("change",save));
+document.getElementById("reset").addEventListener("click",()=>{try{localStorage.removeItem("northmere-demo-settings")}catch{}load();status.textContent="Settings have been restored to their defaults."});
+load();
+</script>
+</body></html>
